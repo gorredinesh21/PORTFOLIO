@@ -635,6 +635,36 @@ export const projects: Project[] = [
 
   // ── ML / Data ─────────────────────────────────────────────────────────────
   {
+    slug: "kaizen",
+    name: "Kaizen",
+    tagline: "Personal AI agent with a long-term memory built from 17,000+ episodes of my own chat history",
+    category: "GenAI",
+    cover: "/shots/kaizen-chat.png",
+    stack: ["Python", "Google ADK", "Vertex AI (Gemini)", "FastAPI", "SQLite + FTS5", "MCP (FastMCP)", "Kotlin / Jetpack Compose"],
+    story:
+      "Kaizen is my personal AI system. It starts from a memory layer built from my raw laptop chat history: 238 sessions parsed into 17,873 episodes, from which a Vertex AI extraction loop keeps 1,322 facts as slowly-changing (SCD-2) records — so when something about me changes, the old fact is closed instead of overwritten. An agent on Google ADK reads an importance-ranked digest of those facts on every turn, searches the full history with FTS5, and writes new facts back after each conversation. On top sit a ChatGPT-style chat UI with a live trace viewer (every LLM call and tool call, streamed), an MCP server that exposes its tools, human-in-the-loop approval cards that pause a turn until I decide, a daily planner that sends scheduled emails, and an Android app as the control plane.",
+    question: "Why does every AI assistant forget who I am the moment the chat ends?",
+    reply:
+      "Because memory is usually an afterthought. Here it is the foundation: facts have history, stale ones get swept, and every agent reads the same store — so the assistant knows my context before I type it.",
+    metrics: [
+      { v: "17,873", k: "episodes from my own chats" },
+      { v: "1,322", k: "SCD-2 facts, with history" },
+      { v: "15", k: "MCP tools exposed" },
+    ],
+    diagram: {
+      kind: "flow",
+      nodes: [
+        { label: "Raw chat history", sub: "238 sessions" },
+        { label: "Episodes", sub: "parsed + FTS5 indexed" },
+        { label: "Fact extraction", sub: "Vertex AI · SCD-2", tone: "hot" },
+        { label: "Ranked digest", sub: "injected every turn" },
+        { label: "ADK agent", sub: "tools · MCP · approvals" },
+      ],
+      loop: "Every conversation is extracted back into memory",
+    },
+    diagramCaption: "Memory first, agent on top — and the loop never stops learning.",
+  },
+  {
     slug: "jev-laya-benchmark",
     name: "Jev vs Laya — SLM Benchmark",
     tagline: "A measured head-to-head on a free GPU — constrained scoring, honest latency columns",
@@ -664,8 +694,8 @@ export const projects: Project[] = [
   },
   {
     slug: "gan-augmentation",
-    name: "GAN-Based Data Augmentation",
-    tagline: "B.Tech thesis — tabular GAN + SMOTE against severe class imbalance, McNemar-tested",
+    name: "Credit Card Fraud Detection — Final Year Project",
+    tagline: "B.Tech final-year thesis — custom GAN + SMOTE against extreme class imbalance in card fraud",
     category: "ML / Data",
     cover: "/art/gan.jpg",
     github: "https://github.com/gorredinesh21/FINAL_YEAR_PROJECT",
@@ -766,6 +796,35 @@ export const projects: Project[] = [
       ],
     },
     diagramCaption: "Constraints as design input.",
+  },
+  {
+    slug: "shinobi-guru",
+    name: "Shinobi Guru",
+    tagline: "Naruto hand-sign trainer — real-time recognition, per-finger feedback and an LLM coach",
+    category: "ML / Data",
+    cover: "/shots/shinobi-menu.png",
+    stack: ["JavaScript", "TensorFlow.js", "MediaPipe Hands", "Teachable Machine", "FastAPI", "Mistral-7B (Hugging Face)"],
+    story:
+      "Shinobi Guru turns an open-source Naruto hand-sign recogniser (ben-tiki/naruto-handsign-recognition: MediaPipe hand detection + a Teachable Machine CNN over 9 signs, all in the browser) into a game that actually teaches you. I added per-finger corrective feedback computed from MediaPipe's 21 raw hand landmarks against pose rules, a game state machine with three modes (Practice, Timed Challenge, Story), a HUD with score, streak, lives, timer and sequence progress, and a FastAPI coaching backend that calls Mistral-7B-Instruct through the Hugging Face API to explain what to fix.",
+    question: "A classifier can say you got it wrong — can it tell you which finger?",
+    reply:
+      "The CNN only gives a label, so the feedback comes from the landmarks themselves: compare each finger's geometry to the target pose, then let the LLM turn that into a coaching tip.",
+    metrics: [
+      { v: "9", k: "hand signs recognised" },
+      { v: "21", k: "landmarks checked per hand" },
+      { v: "3", k: "game modes" },
+    ],
+    diagram: {
+      kind: "flow",
+      nodes: [
+        { label: "Webcam frame" },
+        { label: "MediaPipe Hands", sub: "21 landmarks" },
+        { label: "CNN sign label", sub: "Teachable Machine · 9 classes" },
+        { label: "Per-finger check", sub: "landmarks vs pose rules", tone: "hot" },
+        { label: "LLM coach + HUD", sub: "FastAPI · Mistral-7B" },
+      ],
+    },
+    diagramCaption: "From \u201cwrong sign\u201d to \u201cbend your ring finger\u201d.",
   },
   {
     slug: "facial-attendance",
